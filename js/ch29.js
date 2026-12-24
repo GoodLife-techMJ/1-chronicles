@@ -1,0 +1,44 @@
+// 歷代志上第二十九章：萬物都從你而來，大衛日子滿足
+import { Actor, P, P2, R, bg, enter, fade, fly, glint, later, look, onUpdate, people, petals, play, setMood, tally, tweenEnv, until } from './kit.js';
+import { SKY } from './skies.js';
+import { arrive, changeScene, close, standBy, tell } from './narrate.js';
+import { pictureHeight, pictureRow } from './visions.js';
+import { cast, heaven, sparkle } from './actors.js';
+import { reachEach } from './deeds.js';
+import { anoint, cheer, crowdOf, openGround } from './kingdom.js';
+import { cedarPorch, palaceRoof } from './citadel.js';
+import { pattern, singers, tossTo, treasureHeap } from './choir.js';
+
+async function whoIsWilling() {
+  openGround({ ...SKY.noon, place: 'moriah' }, { mood: 'hold', trees: [[-7, -5.6, 'olive'], [27, -5.8, 'olive']], town: null, hill: 0.8 }); const king = cast('年老的大衛', 11.2, { z: -1, face: 'down', garb: 'azure' }), folk = people((P2() ? [6.4, 7.7, 9] : [2.4, 3.8, 5.2, 6.6, 8, 9.4]).map((x, index) => [['officer', 'elder', 'mother', 'judge', 'father', 'youth'][index], x, -1.5 - index % 2 * 0.4, ['armour', 'wool', 'rose', 'plum', 'moss', 'sky'][index]])), heap = treasureHeap(P2() ? 13.8 : 14.6, { z: -2 }), hx = P2() ? 13.8 : 14.6; await arrive(10.4, '走到會眾中間');
+  await tell(1, 5, { '還年幼嬌嫩': 'flute', '這殿不是為人': () => { king.named(2.4); const light = heaven(11.2, { rest: 0.4 }); light.pulse(2.2); play('light'); }, '預備金子做金器': () => { heap.grow(); play('clang'); }, '漢白玉': () => { [hx - 2, hx + 2].forEach(x => { const stone = new Actor('marble', x, -1.2, { scale: 0.9, birth: 0.001 }); bg(stone.birth(0.8)); play('thud'); }); }, '我自己積蓄的金銀獻上': () => { bg(tossTo('goldvessel', [king.p.x + 0.4, 1.5], [hx, 1.2, -1.8], { high: 2.2, scale: 0.6 })); later(1, () => heap.grow()); play('heart'); }, '今日有誰樂意': () => { folk.forEach(person => person.face('side')); play('horn'); } }, { endHold: 0.5 });
+  const gifts = [['goldvessel', 3.4, 0.4], ['silverbowl', 5.2, -0.2], ['ingots', 7.2, 0.5], ['gemchest', 9.2, -0.1]].map(([name, x, z]) => new Actor(name, x, z, { scale: 0.62, edge: '#ffe2a0' })); let brought = 0; await fade(1, 0.5); bg(fade(0, 0.9)); enter(1.6, 1.9, -5.6, 24, 3.7, 1.4);
+  await reachEach(gifts, '拿起禮物，樂意獻上', gift => { play('pop'); bg(fly(gift, () => [hx, 1.4, -1.7], 1, 2.4).then(() => { gift.remove(); play('chime'); if (brought % 2 === 0) heap.grow(); brought += 1; })); }, 1.35); await until(() => brought >= 4); look(10.4, [6.1, 10, 8.2], { turn: 'side', up: [3.5, 2.9] });
+  await tell(6, 9, { '都樂意獻上': () => { folk.forEach((person, index) => later(index * 0.3, () => { bg(tossTo(['goldvessel', 'ingots', 'silverbowl'][index % 3], [person.p.x + 0.3, 1.5], [hx, 1.6, -1.8], { high: 2.6, scale: 0.46 })); play('pop'); })); later(1.6, () => heap.grow()); }, '金子五千他連得': () => { bg(tally('金子', 0, 5000, '他連得', 1.4)); play('clang'); }, '鐵十萬他連得': () => { bg(tally('鐵', 0, 100000, '他連得', 1.4)); play('clang'); }, '凡有寶石的': () => ['#ff7080', '#70b0ff', '#80f0a0', '#ffe070'].forEach((colour, index) => later(index * 0.3, () => { glint(hx + (index - 1.5) * 0.7, 2, -1.7, colour, 14); play('pop'); })), '大大歡喜': () => { king.face('up'); cheer(folk, 9.4, { flowers: 70 }); play('harp'); play('horn'); } }, { endHold: 2.8 }); await close();
+}
+
+async function allFromYou() {
+  // 金色的光從地上往天上去：從你而得的，獻給你
+  openGround({ ...SKY.gold, place: 'moriah' }, { mood: 'light', trees: [[-7, -5.6, 'olive'], [27, -5.8, 'olive']], town: null, hill: 0.8 }); const king = cast('年老的大衛', 10.6, { z: -1, face: 'pray', garb: 'azure' }), folk = people((P2() ? [7, 8.3, 13, 14.2] : [3.4, 4.8, 6.2, 7.6, 14, 15.4, 16.8, 18.2]).map((x, index) => [['officer', 'elder', 'mother', 'judge', 'father', 'youth', 'levite', 'widow'][index], x, -1.5 - index % 2 * 0.4, ['armour', 'wool', 'rose', 'plum', 'moss', 'sky', 'linen', 'ash'][index]])), light = heaven(10.6, { rest: 0.5, width: 0.9 }), rising = { k: 0 }; folk.forEach(person => person.face('bow')); new Actor('goldheap:5', P2() ? 11.6 : 12.2, -3.2, { scale: 0.7 }); onUpdate(dt => { if (R() < dt * 46 * rising.k) P().emit({ x: 10.6 + (R() - 0.5) * (P2() ? 9 : 17), y: 0.8, z: -3 + R() * 2.4, vx: (R() - 0.5) * 0.2, vy: 1 + R() * 0.9, life: 5, size: 0.08, color: R() < 0.6 ? '#ffe08a' : '#ffffff', bright: 1.8, sw: 0.8 }); }); await arrive(10.4, '安靜地走到會眾中間');
+  await tell(10, 13, { '應當稱頌': () => { king.named(2.6); play('harp'); }, '尊大、能力、榮耀': () => { light.pulse(2.8); play('light'); play('horn'); }, '天上地下的都是你的': () => { bg(tweenEnv({ ...SKY.glory }, 4)); }, '都從你而來，你也': 'chime', '讚美你榮耀之名': () => { king.face('up'); play('harp'); } });
+  await tell(14, 16, { '我算甚麼': () => { king.face('bow'); play('heart'); }, '因為萬物都從你而來': () => { rising.k = 1; light.pulse(3.2); play('light'); play('harp'); }, '客旅': 'flute', '如影兒': () => { bg(tweenEnv({ ...SKY.dusk }, 3)); play('breath'); }, '都是屬你的': () => { bg(tweenEnv({ ...SKY.gold }, 3)); light.pulse(2.4); play('chime'); } });
+  await tell(17, 19, { '察驗人心': 'heart', '樂意奉獻與你': () => { folk.forEach(person => person.face('up')); play('harp'); }, '歸向你': () => { light.pulse(2.6); folk.forEach(person => sparkle(person, '#ffe2a0', 10, 1.4)); }, '誠實的心': 'chime' }, { endHold: 3.4 }); await close();
+}
+
+async function greatJoy() {
+  openGround({ ...SKY.morning, place: 'salem' }, { mood: 'light', trees: [[-7, -5.6, 'olive'], [27, -5.8, 'olive']], town: 20 }); const king = cast('年老的大衛', 9.2, { z: -1.4, face: 'down', garb: 'azure' }), folk = crowdOf(P2() ? 5 : 9, P2() ? 5.8 : 2.4, { spacing: P2() ? 1.9 : 1.9, z: -2.4, spread: 0.6 }), choir = singers(P2() ? 13.4 : 16, { count: P2() ? 2 : 4, z: -1.1 }); new Actor('longtable', 10.6, -0.7, { scale: P2() ? 0.5 : 0.62 }); await arrive(8.6, '走進會眾的筵席');
+  await tell(20, 21, { '你們應當稱頌': () => { king.named(2.4); play('horn'); }, '低頭拜耶和華': () => { folk.forEach(person => person.face('bow')); play('harp'); }, '公牛一千隻': () => { bg(tally('公牛、公綿羊、羊羔，各', 0, 1000, '隻', 1.6)); play('drum'); }, '大大歡樂': () => { cheer(folk, 10.4, { flowers: 90 }); choir.sing(1); choir.crash(); play('horn'); } }, { endHold: 0.8 }); await close(0.9);
+  const crown = await changeScene(() => { cedarPorch(SKY.gold, { mood: 'light', throne: 12.6 }); const son = cast('所羅門', 12.6, { z: -1.2, face: 'bow' }), priest = cast('撒督', 11, { z: -1 }), princes = people((P2() ? [['prince', 7.4, -1.2, 'teal'], ['soldier', 8.7, -1.5, 'iron']] : [['prince', 4, -1.2, 'teal'], ['princeb', 5.4, -1.6, 'plum'], ['officer', 6.8, -1.2, 'armour'], ['benaiah', 8.2, -1.6, 'ash'], ['elder', 9.4, -1.9, 'wool']])); return { son, priest, princes }; }, { dark: 0.1 }); standBy(10.4);
+  await tell(22, 25, { '再膏大衛的兒子所羅門': () => { crown.son.face('bow'); anoint(crown.priest, crown.son, { seconds: 2.6 }); play('harp'); }, '坐在耶和華所賜的位上': () => { crown.son.face('sit'); play('horn'); const light = heaven(12.6, { rest: 0.5 }); light.pulse(2.6); }, '都順服所羅門王': () => { crown.princes.forEach(person => person.face('bow')); play('drum'); }, '甚為尊大': () => { crown.son.named(2.8); play('harp'); petals(12, 50); } }, { endHold: 2.8 }); await close();
+}
+
+async function fullOfDays() {
+  // 一生的東西一樣一樣亮過去：杖、琴、石子、冠冕
+  palaceRoof({ ...SKY.dusk }, { mood: 'rest', lamps: 40 }); const king = cast('年老的大衛', 10.6, { z: -1.2, face: 'sit', garb: 'azure' }), light = heaven(10.6, { rest: 0.3 }); await arrive(9.6, '走到年老的大衛旁邊坐下'); const row = pictureRow(['staff', 'lyre', 'smoothstone', 'goldcrown'], 10.4, pictureHeight() + 0.4, { size: P2() ? 1.4 : 1.8 });
+  await tell(26, 27, { '作以色列眾人的王': () => { king.named(2.6); row.show(); play('harp'); }, '在希伯崙作王七年': 'chime', '三十三年': () => { bg(tally('一共', 0, 40, '年', 1.6)); play('chime'); } }, { endHold: 1 });
+  await tell(28, 28, { '日子滿足': () => { row.hide(); king.face('up'); light.pulse(2.4); play('harp'); bg(tweenEnv({ ...SKY.night, stars: 1 }, 5)); }, '就死了': () => { king.face('bow'); setMood('silent'); play('breath'); bg(fade(0.86, 1.6)); }, '接續他作王': 'low' }, { endHold: 1.2 }); await close(1);
+  const after = await changeScene(() => { openGround({ ...SKY.night, place: 'moriah', stars: 1 }, { mood: 'still', trees: [[-7, -5.6, 'olive'], [27, -5.8, 'olive']], town: null, hill: 0.8 }); const son = cast('所羅門', 9.6, { z: -0.8, face: 'up' }), books = [12.4, 13.4, 14.4].slice(0, P2() ? 2 : 3).map((x, index) => new Actor('bookroll', x, -1 - index % 2 * 0.3, { scale: 0.62 })); return { son, books, plan: pattern(10.4, { base: P2() ? 4 : 2.9, scale: P2() ? 0.76 : 0.8 }) }; }, { dark: 0.1 }); standBy(10.4); bg(after.plan.draw(0.5, 5));
+  await tell(29, 30, { '先見撒母耳的書': () => { after.books.forEach((book, index) => later(index * 0.6, () => { glint(book.p.x, 1.2, -0.8, '#ffe2a0', 14); play('scribble'); })); }, '先見迦得': 'chime', '他的國事和他的勇力': () => { bg(after.plan.draw(1, 6)); play('harp'); }, '都寫在這書上': () => { play('light'); const light2 = heaven(9.6, { rest: 0.4 }); light2.pulse(2.4); } }, { endHold: 4.4 }); await close(2);
+}
+
+export const SCENES = [whoIsWilling, allFromYou, greatJoy, fullOfDays];
